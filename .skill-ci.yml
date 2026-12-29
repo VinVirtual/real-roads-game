@@ -1,0 +1,6 @@
+# Settings for skill-ci, the repository linter.
+name: real-roads-game
+sandbox: { network: true } # npm ci needs the registry
+test:
+  install: npm ci
+  command: npm test

@@ -1,0 +1,37 @@
+{
+  "name": "real-roads-game",
+  "version": "0.1.0",
+  "description": "Turn real streets from OpenStreetMap into a playable browser game track, with a small three.js game that runs on it.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Lashvin Manimaran",
+  "private": true,
+  "bin": {
+    "real-roads-game": "cli/main.mjs"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./sim": "./src/sim/game.js",
+    "./track": "./src/core/track.js",
+    "./style.css": "./src/ui/style.css"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "example": "node cli/main.mjs page examples/lisbon/track.json --out examples/lisbon/index.html",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node --test tests/browser/run.mjs"
+  },
+  "peerDependencies": {
+    "three": ">=0.170.0"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-semi-condensed": "6.0.1",
+    "@fontsource/bowlby-one": "6.0.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "three": "0.188.0"
+  }
+}
